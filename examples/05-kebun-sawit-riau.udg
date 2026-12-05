@@ -1,0 +1,78 @@
+PERJANJIAN "Perjanjian Pengelolaan dan Bagi Hasil Kebun Kelapa Sawit Rakyat"
+NOMOR "003/KPR-BUNGARAYA/XII/2026"
+TANGGAL 2026-12-05
+TEMPAT "Kecamatan Bunga Raya, Kabupaten Siak, Riau"
+REZIM BAGI_HASIL_UMKM
+DURASI 36 bulan
+
+PIHAK PemilikLahan SEBAGAI "Pihak Pertama (Pemilik Lahan)" {
+  nama: "H. Mukhtaruddin",
+  identitas: "1408050402620001",
+  alamat: "Kampung Tuah Indrapura, Bunga Raya, Siak",
+  peran: "Pemilik lahan perkebunan sawit seluas 4 hektare"
+}
+
+PIHAK Penggarap SEBAGAI "Pihak Kedua (Pengelola Kebun)" {
+  nama: "Suherman",
+  identitas: "1408051708830007",
+  alamat: "Dusun Jaya Makmur, Bunga Raya, Siak",
+  peran: "Pelaksana pemupukan, panen TBS, dan pengiriman ke RAM"
+}
+
+DEFINISI {
+  BiayaPupukKuartal = Rp 6_500_000
+  PlafonGantiRugi = Rp 4_000_000
+}
+
+KEADAAN_AWAL MasaPanenAktif
+KEADAAN MasaPanenAktif, EvaluasiTahunan, SelesaiSah, SengketaLahan
+KEADAAN_AKHIR SelesaiSah, SengketaLahan
+
+KETENTUAN_KHUSUS {
+  pemberitahuan_putus_sepihak: 60 hari
+}
+
+BAGI_HASIL "Hasil Penjualan Tandan Buah Segar (TBS) Bersih Setelah Pupuk" {
+  SAAT UNTUNG {
+    PemilikLahan: 3/5,
+    Penggarap: 2/5
+  }
+  SAAT RUGI {
+    PemilikLahan: 1/2,
+    Penggarap: 1/2
+  }
+}
+
+PASAL 1 "Pemupukan Berkala dan Penyerahan Nota Timbang" PADA MasaPanenAktif {
+  AYAT 1:
+    WAJIB Penggarap LAKUKAN SerahkanSlipTimbangDanHasilPanen
+    DALAM 30 hari
+    NARASI "Penggarap wajib menyerahkan slip timbang asli pabrik/RAM beserta porsi hasil bersih setiap siklus panen bulanan."
+    MENUJU EvaluasiTahunan
+    APABILA DILANGGAR:
+      DENDA Rp 150_000 PER minggu MAKSIMUM PlafonGantiRugi
+      TENGGANG 7 hari
+      MENUJU SengketaLahan
+      CATATAN "Audit langsung di kebun bersama saksi perangkat kampung."
+
+  AYAT 2:
+    WAJIB PemilikLahan LAKUKAN SediakanAnggaranPupuk(BiayaPupukKuartal)
+    DALAM 14 hari
+    NARASI "Pemilik Lahan menyediakan dana pembelian pupuk subsidi/nonsubsidi tepat waktu sebelum musim pemupukan."
+    MENUJU EvaluasiTahunan
+    APABILA DILANGGAR:
+      KOMPENSASI Rp 1_000_000
+      TENGGANG 7 hari
+      MENUJU SengketaLahan
+      CATATAN "Penyesuaian target tonase panen karena keterlambatan pupuk."
+}
+
+PASAL 2 "Evaluasi Tahunan dan Perpanjangan Kelola" PADA EvaluasiTahunan {
+  AYAT 1:
+    WAJIB Penggarap LAKUKAN LaporkanKondisiPohonTahunan
+    DALAM 14 hari
+    MENUJU SelesaiSah
+    APABILA DILANGGAR:
+      KOMPENSASI Rp 500_000
+      MENUJU SengketaLahan
+}

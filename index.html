@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNDANG (.udg) — Bahasa Spesifikasi & Verifikator Formal Kontrak Hukum</title>
+  <meta name="description" content="Bahasa pemrograman deklaratif dan model checker logika deontik untuk memeriksa kontradiksi pasal, deadlock prasyarat, denda tak terbatas, dan mencetak naskah akta hukum Indonesia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/web/styles.css" />
+</head>
+<body>
+  <div id="app" class="broadsheet">
+    <!-- Kepala Lembaran Negara -->
+    <header class="masthead">
+      <div class="masthead-left">
+        <div class="masthead-kicker">LEMBARAN SPESIFIKASI FORMAL · V1.0.0</div>
+        <h1 class="masthead-title">UNDANG <code>.udg</code></h1>
+        <p class="masthead-subtitle">
+          Kompilator kontrak hukum Indonesia dan pemeriksa model logika deontik berwaktu. Diproses penuh di memori peramban Anda.
+        </p>
+      </div>
+      <div class="masthead-right">
+        <div class="preset-control">
+          <label for="preset-select">Naskah Rujukan</label>
+          <select id="preset-select" aria-label="Pilih naskah rujukan kontrak"></select>
+        </div>
+        <div class="action-strip">
+          <button type="button" id="btn-format" title="Rapikan struktur kode (Alt+Shift+F)">Rapikan Kode</button>
+          <button type="button" id="btn-fix" class="btn-accent hidden">Terapkan Versi Perbaikan Sah</button>
+          <button type="button" id="btn-share">Salin Tautan Kontrak</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bilah Ringkasan Status & Pindah Panel Mobile -->
+    <div class="status-ribbon" role="status" aria-live="polite">
+      <div class="status-ribbon-main">
+        <span id="status-seal" class="seal-tag">MEMERIKSA...</span>
+        <span id="status-summary" class="status-summary-text"></span>
+      </div>
+      <div class="mobile-pane-switch" aria-label="Beralih panel di layar kecil">
+        <button type="button" class="pane-btn active" data-pane="editor">Kode Sumber (.udg)</button>
+        <button type="button" class="pane-btn" data-pane="output">Putusan &amp; Akta</button>
+      </div>
+    </div>
+
+    <!-- Meja Kerja Belah Dua (Split Broadsheet) -->
+    <main class="workbench" data-mobile-pane="editor">
+      <!-- Lajur Kiri: Editor Sumber .udg Bernomor Baris -->
+      <section class="pane pane-editor" aria-label="Editor kode spesifikasi UNDANG">
+        <div class="pane-bar">
+          <span class="pane-label">SUMBER SPESIFIKASI KONTRAK (.udg)</span>
+          <span id="cursor-meta" class="pane-meta">Baris 1, Kolom 1</span>
+        </div>
+        <div class="editor-frame">
+          <pre id="line-numbers" class="line-numbers" aria-hidden="true">1</pre>
+          <textarea
+            id="code-editor"
+            class="code-input"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            aria-label="Editor bahasa UNDANG"
+          ></textarea>
+        </div>
+        <div class="editor-footer">
+          <span id="compile-metrics">0 ms · SHA-256 siap</span>
+          <span id="preset-note" class="preset-note"></span>
+        </div>
+      </section>
+
+      <!-- Lajur Kanan: 4 Tab Keluaran Kompilator -->
+      <section class="pane pane-output" aria-label="Keluaran verifikasi dan kompilasi">
+        <nav class="tab-bar" role="tablist" aria-label="Keluaran Kompilator UNDANG">
+          <button type="button" role="tab" class="tab-btn active" data-tab="putusan" aria-selected="true">
+            Putusan Audit
+          </button>
+          <button type="button" role="tab" class="tab-btn" data-tab="akta" aria-selected="false">
+            Naskah Akta Resmi
+          </button>
+          <button type="button" role="tab" class="tab-btn" data-tab="simulator" aria-selected="false">
+            Peta &amp; Simulator
+          </button>
+          <button type="button" role="tab" class="tab-btn" data-tab="spesifikasi" aria-selected="false">
+            Tata Bahasa &amp; CLI
+          </button>
+        </nav>
+
+        <!-- Tab 1: Putusan Verifikasi Formal -->
+        <div id="tab-putusan" class="tab-panel active" role="tabpanel">
+          <div id="verdict-banner" class="verdict-banner"></div>
+          <div id="diagnostics-list" class="diagnostics-list"></div>
+
+          <section class="sub-section">
+            <h2 class="sub-heading">Matriks Kewajiban dan Hak Para Pihak</h2>
+            <div id="party-matrix"></div>
+          </section>
+
+          <section id="profit-audit-section" class="sub-section hidden">
+            <h2 class="sub-heading">Verifikasi Pecahan Rasional Bagi Hasil</h2>
+            <div id="profit-audit"></div>
+          </section>
+        </div>
+
+        <!-- Tab 2: Naskah Akta Resmi -->
+        <div id="tab-akta" class="tab-panel" role="tabpanel">
+          <div class="akta-toolbar">
+            <button type="button" id="btn-print-akta">Cetak / Simpan PDF Akta (A4)</button>
+            <button type="button" id="btn-download-html">Unduh Berkas .html</button>
+            <button type="button" id="btn-download-md">Unduh Naskah .md</button>
+          </div>
+          <div id="akta-preview" class="akta-preview-host"></div>
+        </div>
+
+        <!-- Tab 3: Peta Keadaan & Simulator Sengketa -->
+        <div id="tab-simulator" class="tab-panel" role="tabpanel">
+          <div class="sim-toolbar">
+            <div>
+              <span class="sim-label">Keadaan Berjalan:</span>
+              <strong id="sim-current-state" class="sim-state-name">-</strong>
+            </div>
+            <div class="sim-actions-top">
+              <button type="button" id="btn-sim-reset">Ulangi dari Awal</button>
+              <button type="button" id="btn-download-ics">Unduh Kalender Tenggat .ics</button>
+              <button type="button" id="btn-download-svg">Unduh Diagram .svg</button>
+            </div>
+          </div>
+
+          <div id="svg-graph-host" class="svg-graph-host"></div>
+
+          <section class="sub-section">
+            <h2 class="sub-heading">Aksi Tersedia pada Keadaan Ini</h2>
+            <div id="sim-available-actions" class="sim-available-actions"></div>
+          </section>
+
+          <section id="sim-profit-section" class="sub-section hidden">
+            <h2 class="sub-heading">Simulasi Pembagian Laba atau Rugi Nyata</h2>
+            <div class="sim-profit-controls">
+              <label for="sim-profit-cond">Kondisi:</label>
+              <select id="sim-profit-cond">
+                <option value="UNTUNG">SAAT UNTUNG</option>
+                <option value="RUGI">SAAT RUGI</option>
+              </select>
+              <label for="sim-profit-amount">Nominal Bersih (Rp):</label>
+              <input type="number" id="sim-profit-amount" value="25000000" min="0" step="500000" />
+            </div>
+            <div id="sim-profit-result"></div>
+          </section>
+
+          <section class="sub-section">
+            <h2 class="sub-heading">Akumulasi Denda, Kompensasi, dan Kronologi Peristiwa</h2>
+            <div id="sim-ledger-summary"></div>
+            <ol id="sim-log-list" class="sim-log-list"></ol>
+          </section>
+        </div>
+
+        <!-- Tab 4: Spesifikasi Bahasa & CLI -->
+        <div id="tab-spesifikasi" class="tab-panel" role="tabpanel">
+          <div class="spec-prose">
+            <h2>Tujuh Invarian Pemeriksa Model (UDG-V001 s.d. UDG-V007)</h2>
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Invarian Formal</th>
+                  <th>Kondisi Penolakan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>UDG-V001</code></td>
+                  <td>Konsistensi Deontik</td>
+                  <td>Pihak yang sama dikenai modalitas bertabrakan (misal <code>WAJIB LAKUKAN</code> vs <code>DILARANG</code> atau <code>BERHAK TAHAN</code>) pada keadaan dan jendela hari beririsan.</td>
+                </tr>
+                <tr>
+                  <td><code>UDG-V002</code></td>
+                  <td>Bebas Kebuntuan Prasyarat</td>
+                  <td>Siklus ketergantungan <code>SETELAH</code> yang membuat dua pasal saling menunggu selamanya.</td>
+                </tr>
+                <tr>
+                  <td><code>UDG-V003</code></td>
+                  <td>Kewajiban Tuntas</td>
+                  <td>Ayat <code>WAJIB ... DALAM ...</code> tanpa klausa akibat hukum <code>APABILA DILANGGAR:</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>UDG-V004</code></td>
+                  <td>Batas Plafon Denda</td>
+                  <td>Denda berkala (<code>PER hari/minggu/bulan</code>) tanpa batas maksimum <code>MAKSIMUM</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>UDG-V005</code></td>
+                  <td>Partisi Rasional Utuh</td>
+                  <td>Jumlah porsi <code>SAAT UNTUNG</code> atau <code>SAAT RUGI</code> tidak tepat 1/1 (100%), atau skenario rugi dihilangkan.</td>
+                </tr>
+                <tr>
+                  <td><code>UDG-V006</code></td>
+                  <td>Ketercapaian Keadaan</td>
+                  <td>Terdapat keadaan yang tidak dapat dicapai dari <code>KEADAAN_AWAL</code> melalui jalur transisi mana pun.</td>
+                </tr>
+                <tr>
+                  <td><code>UDG-V007</code></td>
+                  <td>Norma Positif &amp; Keseimbangan</td>
+                  <td>Pemeriksaan syarat masa percobaan/durasi/kompensasi pada <code>PKWT_PP35_2021</code> dan ketimpangan sanksi sepihak.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h2>Penggunaan Baris Perintah (CLI) Lokal</h2>
+            <p>Repositori sumber terbuka <code>Ilmialfa/undang</code> menyertakan perkakas CLI untuk validasi otomatis di terminal atau alur CI tanpa koneksi internet:</p>
+            <pre class="spec-code">git clone https://github.com/Ilmialfa/undang.git
+cd undang
+npm install &amp;&amp; npm run build
+
+# Periksa kelayakan logika perjanjian (kode keluar 0 = sah, 1 = bercacat)
+node bin/undang.mjs periksa examples/01-sewa-ruko-jebakan.udg
+node bin/undang.mjs periksa examples/03-bagi-hasil-kedai-kopi.udg
+
+# Kompilasi menjadi Akta HTML, Markdown, Kalender ICS, atau Graf SVG
+node bin/undang.mjs cetak examples/03-bagi-hasil-kedai-kopi.udg --format html -o akta.html
+node bin/undang.mjs cetak examples/03-bagi-hasil-kedai-kopi.udg --format ics -o tenggat.ics</pre>
+
+            <h2>Kerahasiaan &amp; Arsitektur Tanpa Peladen</h2>
+            <p>
+              Seluruh analisis leksikal, pembangunan AST, eksplorasi ruang keadaan, penghitungan pecahan BigInt, dan penandatanganan SHA-256 dieksekusi di peramban. Berkas kontrak Anda tidak pernah dikirim ke server pihak ketiga.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="broadsheet-footer">
+      <span>Diciptakan oleh <strong>M. Ilmi Alfaridzi (@Ilmialfa)</strong> · Lisensi MIT</span>
+      <span><a href="https://github.com/Ilmialfa/undang" target="_blank" rel="noopener noreferrer">Kode Sumber GitHub</a> · Nol pelacak, nol penyimpanan server</span>
+    </footer>
+  </div>
+
+  <!-- Wadah Khusus Cetak PDF Akta -->
+  <div id="print-root" class="print-only" aria-hidden="true"></div>
+
+  <script type="module" src="/src/web/main.ts"></script>
+</body>
+</html>

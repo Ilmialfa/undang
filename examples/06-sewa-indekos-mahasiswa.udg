@@ -1,0 +1,69 @@
+PERJANJIAN "Perjanjian Sewa Kamar Indekos Putri Melati Putih"
+NOMOR "021/KOS-MP/XII/2026"
+TANGGAL 2026-12-05
+TEMPAT "Yogyakarta"
+REZIM SEWA_MENYEWA
+DURASI 12 bulan
+
+PIHAK PengelolaKos SEBAGAI "Pemilik Indekos" {
+  nama: "Ibu Hartini Kusuma",
+  identitas: "3404075103710002",
+  alamat: "Jl. Kaliurang Km 5,5 Gg. Srinindita No. 8, Sleman",
+  peran: "Pemilik dan pengelola kamar indekos"
+}
+
+PIHAK Penghuni SEBAGAI "Penyewa Kamar" {
+  nama: "Aulia Rahmawati",
+  identitas: "1408016204040001",
+  alamat: "Kamar B-04 Indekos Melati Putih, Sleman",
+  peran: "Mahasiswi penyewa kamar berfasilitas lengkap"
+}
+
+DEFINISI {
+  SewaTahunan = Rp 14_400_000
+  DepositKunci = Rp 1_000_000
+}
+
+KEADAAN_AWAL MasukKamar
+KEADAAN MasukKamar, MasaHuni, PemeriksaanKeluar, SelesaiSah, SengketaKos
+KEADAAN_AKHIR SelesaiSah, SengketaKos
+
+KETENTUAN_KHUSUS {
+  pemberitahuan_putus_sepihak: 30 hari
+}
+
+PASAL 1 "Serah Terima Kunci dan Jaminan Kebersihan" PADA MasukKamar {
+  AYAT 1:
+    WAJIB Penghuni LAKUKAN BayarSewaDanDeposit(SewaTahunan)
+    DALAM 2 hari
+    MENUJU MasaHuni
+    APABILA DILANGGAR:
+      KOMPENSASI Rp 250_000
+      MENUJU SengketaKos
+}
+
+PASAL 2 "Perlindungan Privasi Penghuni Selama Masa Huni" PADA MasaHuni {
+  AYAT 1:
+    DILARANG PengelolaKos LAKUKAN MasukKamarTanpaPemberitahuan
+    DALAM 365 hari
+    NARASI "Pemilik indekos dilarang memasuki kamar penyewa tanpa izin atau pemberitahuan 24 jam sebelumnya kecuali darurat kebakaran/bencana."
+
+  AYAT 2:
+    WAJIB Penghuni LAKUKAN SerahkanKunciSaatBerakhir
+    DALAM 365 hari
+    MENUJU PemeriksaanKeluar
+    APABILA DILANGGAR:
+      DENDA Rp 50_000 PER hari MAKSIMUM DepositKunci
+      MENUJU SengketaKos
+}
+
+PASAL 3 "Pemeriksaan Kamar dan Pengembalian Deposit" PADA PemeriksaanKeluar {
+  AYAT 1:
+    WAJIB PengelolaKos LAKUKAN KembalikanDepositUtuh(DepositKunci)
+    DALAM 2 hari
+    NARASI "Pemilik wajib mengembalikan deposit Rp 1.000.000 secara penuh dalam 2 hari apabila tidak ada kerusakan struktural di luar keausan wajar."
+    MENUJU SelesaiSah
+    APABILA DILANGGAR:
+      DENDA Rp 50_000 PER hari MAKSIMUM Rp 1_000_000
+      MENUJU SengketaKos
+}

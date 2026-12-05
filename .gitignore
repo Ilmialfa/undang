@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-cli/
+.test-dist/
+.vercel/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+akta-*.html
+akta-*.md
+tenggat-*.ics
+diagram-*.svg

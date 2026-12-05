@@ -1,0 +1,74 @@
+PERJANJIAN "Perjanjian Kerja Waktu Tertentu (PKWT) Teknisi Jaringan"
+NOMOR "088/HRD-PKWT/XII/2026"
+TANGGAL 2026-12-05
+TEMPAT "Pekanbaru, Riau"
+REZIM PKWT_PP35_2021
+DURASI 12 bulan
+
+PIHAK Perusahaan SEBAGAI "Pengusaha" {
+  nama: "PT Sinar Lintas Nusantara",
+  identitas: "NIB-0220104981123",
+  alamat: "Jl. Jenderal Sudirman Kav. 42, Pekanbaru",
+  peran: "Pemberi kerja badan hukum perseroan terbatas"
+}
+
+PIHAK Pekerja SEBAGAI "Pekerja PKWT" {
+  nama: "Bagas Adi Saputra",
+  identitas: "1471081503980002",
+  alamat: "Jl. Kaharuddin Nasution No. 12, Marpoyan Damai",
+  peran: "Teknisi pemeliharaan menara dan jaringan serat optik"
+}
+
+DEFINISI {
+  UpahPokok = Rp 5_200_000
+}
+
+KEADAAN_AWAL MasaAktifKerja
+KEADAAN MasaAktifKerja, PengakhiranKerja, SelesaiSah, SengketaHubunganKerja
+KEADAAN_AKHIR SelesaiSah, SengketaHubunganKerja
+
+KETENTUAN_KHUSUS {
+  masa_percobaan: 90 hari,
+  kompensasi_akhir: TIDAK_ADA,
+  pemberitahuan_putus_sepihak: 3 hari
+}
+
+PASAL 1 "Kewajiban Kerja Bulanan dan Pembayaran Upah" PADA MasaAktifKerja {
+  AYAT 1:
+    WAJIB Pekerja LAKUKAN PenuhiTargetKerjaBulanan
+    DALAM 30 hari
+    MENUJU PengakhiranKerja
+    APABILA DILANGGAR:
+      TENGGANG 7 hari
+      MENUJU SengketaHubunganKerja
+      CATATAN "Pembinaan dan surat peringatan tertulis."
+
+  AYAT 2:
+    WAJIB Perusahaan LAKUKAN BayarUpahBulanan(UpahPokok)
+    DALAM 30 hari
+    MENUJU PengakhiranKerja
+    APABILA DILANGGAR:
+      DENDA 5% PER minggu MAKSIMUM 25%
+      MENUJU SengketaHubunganKerja
+      CATATAN "Denda keterlambatan upah sesuai PP Pengupahan."
+}
+
+PASAL 2 "Serah Terima Aset dan Pelunasan Hak Akhir" PADA PengakhiranKerja {
+  AYAT 1:
+    SETELAH LunasiGajiTerakhir
+    WAJIB Pekerja LAKUKAN KembalikanLaptopDanKunci
+    DALAM 7 hari
+    MENUJU SelesaiSah
+    APABILA DILANGGAR:
+      KOMPENSASI Rp 2_000_000
+      MENUJU SengketaHubunganKerja
+
+  AYAT 2:
+    SETELAH KembalikanLaptopDanKunci
+    WAJIB Perusahaan LAKUKAN LunasiGajiTerakhir(UpahPokok)
+    DALAM 7 hari
+    MENUJU SelesaiSah
+    APABILA DILANGGAR:
+      DENDA Rp 150_000 PER hari MAKSIMUM Rp 3_000_000
+      MENUJU SengketaHubunganKerja
+}

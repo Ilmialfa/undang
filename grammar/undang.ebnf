@@ -1,0 +1,110 @@
+(* ============================================================================
+   SPESIFIKASI TATA BAHASA FORMAL UNDANG (.udg) — ISO/IEC 14977 EBNF
+   M. Ilmi Alfaridzi (@Ilmialfa)
+   ============================================================================ *)
+
+dokumen_kontrak =
+  header_perjanjian,
+  { deklarasi_pihak },
+  [ blok_definisi ],
+  deklarasi_keadaan,
+  [ blok_ketentuan_khusus ],
+  { blok_bagi_hasil },
+  { blok_pasal } ;
+
+header_perjanjian =
+  "PERJANJIAN", string_literal,
+  [ "NOMOR", string_literal ],
+  "TANGGAL", tanggal_iso,
+  "TEMPAT", string_literal,
+  [ "REZIM", jenis_rezim ],
+  [ "DURASI", durasi ] ;
+
+jenis_rezim =
+  "UMUM" | "PKWT_PP35_2021" | "SEWA_MENYEWA" | "BAGI_HASIL_UMKM" | "JASA_PROYEK" ;
+
+deklarasi_pihak =
+  "PIHAK", identifier, "SEBAGAI", string_literal,
+  "{", { atribut_pihak }, "}" ;
+
+atribut_pihak =
+  ( "nama" | "identitas" | "alamat" | "peran" ), ":", string_literal, [ "," | ";" ] ;
+
+blok_definisi =
+  "DEFINISI", "{", { entri_definisi }, "}" ;
+
+entri_definisi =
+  identifier, "=", nilai_konstanta, [ ";" | "," ] ;
+
+deklarasi_keadaan =
+  "KEADAAN_AWAL", identifier, [ ";" ],
+  "KEADAAN", daftar_keadaan, [ ";" ],
+  [ "KEADAAN_AKHIR", daftar_keadaan, [ ";" ] ] ;
+
+daftar_keadaan =
+  identifier, { ",", identifier } ;
+
+blok_ketentuan_khusus =
+  "KETENTUAN_KHUSUS", "{", { entri_ketentuan }, "}" ;
+
+entri_ketentuan =
+  identifier, ":", ( durasi | nilai_ekspresi | "TIDAK_ADA" | "ADA" | string_literal ), [ "," | ";" ] ;
+
+blok_bagi_hasil =
+  "BAGI_HASIL", string_literal, "{",
+    { cabang_bagi_hasil },
+  "}" ;
+
+cabang_bagi_hasil =
+  "SAAT", ( "UNTUNG" | "RUGI" ), "{",
+    entri_porsi, { [ "," | ";" ], entri_porsi },
+  "}" ;
+
+entri_porsi =
+  identifier, ":", ( persen | pecahan ) ;
+
+blok_pasal =
+  "PASAL", angka_bulat, string_literal, "PADA", daftar_keadaan, "{",
+    { blok_ayat },
+  "}" ;
+
+blok_ayat =
+  "AYAT", angka_bulat, ":",
+  [ "SETELAH", identifier ],
+  modalitas, identifier, polaritas_aksi, identifier, [ "(", nilai_ekspresi, ")" ],
+  [ jendela_waktu ],
+  [ "NARASI", string_literal ],
+  [ "MENUJU", identifier ],
+  [ blok_sanksi ] ;
+
+modalitas = "WAJIB" | "BERHAK" | "DILARANG" ;
+
+polaritas_aksi = "LAKUKAN" | "TOLAK" | "TAHAN" ;
+
+jendela_waktu =
+  ( "DALAM", durasi )
+  | ( "RENTANG", durasi, "SAMPAI", durasi ) ;
+
+blok_sanksi =
+  "APABILA", "DILANGGAR", ":",
+  [ "DENDA", nilai_ekspresi, [ "PER", satuan_waktu ], [ "MAKSIMUM", nilai_ekspresi ] ],
+  [ "KOMPENSASI", nilai_ekspresi ],
+  [ "TENGGANG", durasi ],
+  [ "MENUJU", identifier ],
+  [ "CATATAN", string_literal ] ;
+
+nilai_konstanta = nominal_rp | durasi | persen | pecahan | string_literal | angka_bulat ;
+
+nilai_ekspresi = nominal_rp | persen | pecahan | identifier | angka_bulat ;
+
+durasi = angka_bulat, satuan_waktu ;
+
+satuan_waktu = "hari" | "minggu" | "bulan" | "tahun" ;
+
+nominal_rp = "Rp", digit, { digit | "_" } ;
+
+persen = angka_desimal, "%" ;
+
+pecahan = angka_bulat, "/", angka_bulat ;
+
+tanggal_iso = digit, digit, digit, digit, "-", digit, digit, "-", digit, digit ;

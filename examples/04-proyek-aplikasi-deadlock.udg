@@ -1,0 +1,70 @@
+PERJANJIAN "Perjanjian Pembuatan Sistem Kasir Toko Multi-Cabang"
+NOMOR "029/DEV-POS/XII/2026"
+TANGGAL 2026-12-05
+TEMPAT "Batam, Kepulauan Riau"
+REZIM JASA_PROYEK
+DURASI 90 hari
+
+PIHAK Klien SEBAGAI "Pemberi Tugas" {
+  nama: "CV Niaga Sejahtera Mandiri",
+  identitas: "AHU-0041920.AH.01.11",
+  alamat: "Komplek Ruko Nagoya Blok C No. 11, Batam",
+  peran: "Pemilik jaringan toko ritel"
+}
+
+PIHAK Pengembang SEBAGAI "Pengembang Sistem" {
+  nama: "Naufal Hakim Wijaya",
+  identitas: "2171030911970005",
+  alamat: "Perumahan Tiban Indah Permai No. 7, Batam",
+  peran: "Insinyur perangkat lunak independen"
+}
+
+DEFINISI {
+  NilaiProyek = Rp 35_000_000
+  TerminAkhir = Rp 17_500_000
+}
+
+KEADAAN_AWAL Pengembangan
+KEADAAN Pengembangan, SerahTerima, SelesaiSah, SengketaProyek
+KEADAAN_AKHIR SelesaiSah, SengketaProyek
+
+BAGI_HASIL "Pembagian Royalti Lisensi Modul Tambahan" {
+  SAAT UNTUNG {
+    Klien: 60%,
+    Pengembang: 35%
+  }
+  SAAT RUGI {
+    Klien: 50%,
+    Pengembang: 50%
+  }
+}
+
+PASAL 1 "Pengerjaan Modul Inti" PADA Pengembangan {
+  AYAT 1:
+    WAJIB Pengembang LAKUKAN SelesaikanUjiCobaSistem
+    DALAM 60 hari
+    MENUJU SerahTerima
+    APABILA DILANGGAR:
+      DENDA Rp 200_000 PER hari MAKSIMUM Rp 4_000_000
+      MENUJU SengketaProyek
+}
+
+PASAL 2 "Penyerahan Kode Sumber dan Pelunasan Termin" PADA SerahTerima {
+  AYAT 1:
+    SETELAH LunasiTerminAkhir
+    WAJIB Pengembang LAKUKAN SerahkanKodeSumber
+    DALAM 7 hari
+    MENUJU SelesaiSah
+    APABILA DILANGGAR:
+      KOMPENSASI Rp 5_000_000
+      MENUJU SengketaProyek
+
+  AYAT 2:
+    SETELAH SerahkanKodeSumber
+    WAJIB Klien LAKUKAN LunasiTerminAkhir(TerminAkhir)
+    DALAM 7 hari
+    MENUJU SelesaiSah
+    APABILA DILANGGAR:
+      DENDA Rp 250_000 PER hari MAKSIMUM Rp 5_000_000
+      MENUJU SengketaProyek
+}

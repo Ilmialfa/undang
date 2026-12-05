@@ -1,0 +1,28 @@
+{
+  "name": "@ilmialfa/undang",
+  "version": "1.0.0",
+  "description": "Bahasa spesifikasi formal, pemeriksa model logika deontik, dan kompilator kontrak hukum Indonesia.",
+  "type": "module",
+  "license": "MIT",
+  "author": "M. Ilmi Alfaridzi (@Ilmialfa)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ilmialfa/undang.git"
+  },
+  "bin": {
+    "undang": "./bin/undang.mjs"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build:core": "tsc -p tsconfig.cli.json",
+    "build:web": "vite build",
+    "build": "npm run build:core && npm run build:web",
+    "test": "tsc -p tsconfig.test.json && node --test .test-dist/tests/*.test.js",
+    "preview": "vite preview --port 4173 --strictPort"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.0.0"
+  }
+}

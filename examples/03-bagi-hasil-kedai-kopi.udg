@@ -1,0 +1,93 @@
+PERJANJIAN "Perjanjian Kerja Sama Bagi Hasil Kedai Kopi Panglima"
+NOMOR "007/KKS-SIAK/XII/2026"
+TANGGAL 2026-12-05
+TEMPAT "Siak Sri Indrapura, Riau"
+REZIM BAGI_HASIL_UMKM
+DURASI 24 bulan
+
+PIHAK Pemodal SEBAGAI "Pihak Pertama (Pemodal)" {
+  nama: "Siti Aminah Syarifah",
+  identitas: "1408015407890001",
+  alamat: "Jl. Sultan Ismail No. 22, Kampung Rempak, Siak",
+  peran: "Penyedia modal awal tunai dan mesin espresso"
+}
+
+PIHAK Pengelola SEBAGAI "Pihak Kedua (Pengelola Operasional)" {
+  nama: "Fajar Hidayatullah",
+  identitas: "1408011904940004",
+  alamat: "Jl. Hang Tuah No. 09, Siak Sri Indrapura",
+  peran: "Pengelola harian operasional kedai dan pembukuan"
+}
+
+DEFINISI {
+  ModalAwal = Rp 80_000_000
+  PlafonDendaLaporan = Rp 1_500_000
+}
+
+KEADAAN_AWAL PenyetoranModal
+KEADAAN PenyetoranModal, OperasionalBulanan, PenutupanBuku, SelesaiSah, SengketaUsaha
+KEADAAN_AKHIR SelesaiSah, SengketaUsaha
+
+KETENTUAN_KHUSUS {
+  pemberitahuan_putus_sepihak: 30 hari
+}
+
+BAGI_HASIL "Pembagian Laba Bersih dan Risiko Rugi Bulanan" {
+  SAAT UNTUNG {
+    Pemodal: 45%,
+    Pengelola: 45%,
+    KasCadangan: 10%
+  }
+  SAAT RUGI {
+    Pemodal: 70%,
+    Pengelola: 30%
+  }
+}
+
+PASAL 1 "Penyetoran Modal Usaha Awal" PADA PenyetoranModal {
+  AYAT 1:
+    WAJIB Pemodal LAKUKAN SetorModalAwal(ModalAwal)
+    DALAM 7 hari
+    NARASI "Pemodal menyetor dana modal usaha ke rekening bersama kedai selambat-lambatnya 7 hari sejak penandatanganan."
+    MENUJU OperasionalBulanan
+    APABILA DILANGGAR:
+      KOMPENSASI Rp 1_000_000
+      TENGGANG 3 hari
+      MENUJU SengketaUsaha
+      CATATAN "Perjanjian gugur dan penggantian biaya persiapan pembukaan kedai."
+}
+
+PASAL 2 "Pelaporan Pembukuan dan Penyaluran Bagi Hasil" PADA OperasionalBulanan {
+  AYAT 1:
+    SETELAH SetorModalAwal
+    WAJIB Pengelola LAKUKAN KirimLaporanKeuanganBulanan
+    DALAM 30 hari
+    NARASI "Pengelola menyampaikan laporan arus kas beserta bukti nota setiap akhir periode 30 hari."
+    MENUJU PenutupanBuku
+    APABILA DILANGGAR:
+      DENDA Rp 100_000 PER hari MAKSIMUM PlafonDendaLaporan
+      TENGGANG 5 hari
+      MENUJU SengketaUsaha
+      CATATAN "Penundaan distribusi bagi hasil hingga laporan teraudit diserahkan."
+
+  AYAT 2:
+    SETELAH KirimLaporanKeuanganBulanan
+    WAJIB Pemodal LAKUKAN SetujuiAuditDanBagiHasil
+    DALAM 5 hari
+    MENUJU SelesaiSah
+    APABILA DILANGGAR:
+      KOMPENSASI Rp 500_000
+      TENGGANG 3 hari
+      MENUJU SengketaUsaha
+      CATATAN "Jika tidak ada keberatan tertulis dalam 5 hari, laporan dianggap disetujui dan transfer laba dapat dilakukan."
+}
+
+PASAL 3 "Penyelesaian Akhir Periode Kerja Sama" PADA PenutupanBuku {
+  AYAT 1:
+    WAJIB Pengelola LAKUKAN TutupBukuTahunan
+    DALAM 14 hari
+    MENUJU SelesaiSah
+    APABILA DILANGGAR:
+      DENDA Rp 150_000 PER hari MAKSIMUM Rp 1_500_000
+      MENUJU SengketaUsaha
+}

@@ -1,0 +1,89 @@
+PERJANJIAN "Perjanjian Sewa Menyewa Ruko Dua Lantai Jl. Sultan Syarif Kasim"
+NOMOR "014/SRK-SIAK/XII/2026"
+TANGGAL 2026-12-05
+TEMPAT "Siak Sri Indrapura, Riau"
+REZIM SEWA_MENYEWA
+DURASI 12 bulan
+
+PIHAK Pemilik SEBAGAI "Pihak Pertama (Pemilik Ruko)" {
+  nama: "H. Datuk Darmawan",
+  identitas: "1408011205680003",
+  alamat: "Jl. Dr. Sutomo No. 18, Kampung Dalam, Siak",
+  peran: "Pemilik sah bangunan ruko SHM No. 412"
+}
+
+PIHAK Penyewa SEBAGAI "Pihak Kedua (Penyewa Usaha)" {
+  nama: "Rizky Ramadhan Pratama",
+  identitas: "1408042108960001",
+  alamat: "Jl. Raja Kecik No. 45, Siak Sri Indrapura",
+  peran: "Pengelola usaha kedai alat tulis dan percetakan"
+}
+
+DEFINISI {
+  NilaiSewaTahunan = Rp 48_000_000
+  UangJaminan = Rp 5_000_000
+  DendaHarian = Rp 250_000
+  PlafonDenda = Rp 5_000_000
+}
+
+KEADAAN_AWAL Penandatanganan
+KEADAAN Penandatanganan, MasaSewaAktif, MasaPengosongan, SelesaiSah, SengketaSewa
+KEADAAN_AKHIR SelesaiSah, SengketaSewa
+
+PASAL 1 "Pembayaran Sewa dan Penyerahan Kunci" PADA Penandatanganan {
+  AYAT 1:
+    WAJIB Penyewa LAKUKAN BayarSewaPenuh(NilaiSewaTahunan)
+    DALAM 3 hari
+    NARASI "Penyewa wajib melunasi nilai sewa satu tahun di muka sebelum serah terima kunci ruko."
+    MENUJU MasaSewaAktif
+    APABILA DILANGGAR:
+      KOMPENSASI Rp 1_000_000
+      MENUJU SengketaSewa
+      CATATAN "Pembatalan pemesanan sewa dan penggantian biaya administrasi."
+}
+
+PASAL 2 "Pemeliharaan Atap dan Transisi Akhir Masa Sewa" PADA MasaSewaAktif {
+  AYAT 1:
+    WAJIB Pemilik LAKUKAN PerbaikiKebocoranAtap
+    DALAM 7 hari
+    NARASI "Pemilik berkewajiban memperbaiki kerusakan struktur atap dan kebocoran pipa utama dalam 7 hari sejak laporan tertulis."
+    MENUJU MasaSewaAktif
+    APABILA DILANGGAR:
+      KOMPENSASI Rp 500_000
+      TENGGANG 3 hari
+      MENUJU SengketaSewa
+      CATATAN "Penyewa berhak memotong biaya perbaikan darurat dari uang sewa atau menempuh musyawarah sengketa."
+
+  AYAT 2:
+    WAJIB Penyewa LAKUKAN SerahkanRukoUntukPengosongan
+    DALAM 365 hari
+    MENUJU MasaPengosongan
+    APABILA DILANGGAR:
+      DENDA DendaHarian PER hari MAKSIMUM PlafonDenda
+      TENGGANG 5 hari
+      MENUJU SengketaSewa
+      CATATAN "Keterlambatan penyerahan ruko dikenakan denda harian paling tinggi sebesar plafon uang jaminan."
+}
+
+PASAL 3 "Pengembalian Jaminan dan Pengosongan Akhir" PADA MasaPengosongan {
+  AYAT 1:
+    WAJIB Pemilik LAKUKAN KembalikanUangJaminan(UangJaminan)
+    DALAM 3 hari
+    NARASI "Pemilik wajib mengembalikan uang jaminan setelah inspeksi kondisi ruko pada hari berakhirnya masa sewa."
+    MENUJU MasaPengosongan
+    APABILA DILANGGAR:
+      DENDA Rp 150_000 PER hari MAKSIMUM Rp 3_000_000
+      MENUJU SengketaSewa
+      CATATAN "Keterlambatan pengembalian jaminan menunda kewajiban pengosongan tanpa denda bagi Penyewa."
+
+  AYAT 2:
+    SETELAH KembalikanUangJaminan
+    WAJIB Penyewa LAKUKAN KosongkanBangunan
+    DALAM 7 hari
+    NARASI "Setelah uang jaminan diterima kembali, Penyewa wajib mengosongkan bangunan dalam 7 hari."
+    MENUJU SelesaiSah
+    APABILA DILANGGAR:
+      DENDA Rp 300_000 PER hari MAKSIMUM UangJaminan
+      MENUJU SengketaSewa
+      CATATAN "Pemotongan uang jaminan kerusakan dan pengosongan."
+}
