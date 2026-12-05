@@ -4,7 +4,7 @@
 
 Seluruh proses leksikal, pembangunan *Abstract Syntax Tree* (AST), penelusuran ruang keadaan, aritmatika pecahan rasional `BigInt`, penandatanganan kriptografis SHA-256, hingga pembuatan akta siap cetak berjalan di memori perangkat pengguna tanpa peladen berbayar maupun ketergantungan API eksternal.
 
-- **Studio Web Interaktif (Vercel):** `https://undang-lang.vercel.app` *(siap deploy statis dari folder `dist/`)*
+- **Studio Web Interaktif (Vercel):** [https://undang-lang.vercel.app](https://undang-lang.vercel.app)
 - **Tata Bahasa Formal:** [grammar/undang.ebnf](./grammar/undang.ebnf)
 - **Rancangan Arsitektur:** [BLUEPRINT.md](./BLUEPRINT.md)
 

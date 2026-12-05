@@ -25,7 +25,13 @@ test('Audit Copywriting & HTML Anti-AI-Slop: bebas kata klise AI dan emoji dekor
     'index.html',
     'README.md',
     'src/web/main.ts',
-    'src/presets/index.ts'
+    'src/web/render-panels.ts',
+    'src/web/render-sim.ts',
+    'src/web/spec-tab.ts',
+    'src/presets/p1.ts',
+    'src/presets/p2.ts',
+    'src/presets/p3.ts',
+    'src/presets/p4.ts'
   ];
 
   const kataTerlarang = [
